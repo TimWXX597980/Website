@@ -1,0 +1,237 @@
+/* Grundlayout */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #f0efef;
+    background-color: #132940;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Kopfbereich */
+header {
+    background-color: #111827;
+    color: #ffffff;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 4px solid #dc2626; /* Warn-Rot Akzent */
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+/* Überschriften */
+h2, h3, h4, h5, h6 {
+    color: #111827;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+header h1 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 1.6rem;
+    border-bottom: 2px solid #dc2626;
+    padding-bottom: 5px;
+}
+
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.15rem; }
+h5 { font-size: 1rem; color: #4b5563; }
+h6 { font-size: 0.9rem; color: #6b7280; }
+
+/* Fließtext */
+p {
+    margin-bottom: 1.2em;
+    font-size: 1.05rem;
+}
+
+/* Bilder */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 25px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+h1 {
+
+}
+/* Standard-Knöpfe (z. B. für Navigation oder "Weiterlesen") */
+button {
+    display: inline-block;
+    background-color: #dc2626;       /* Passendes Warn-Rot wie deine Linien */
+    color: #ffffff;                  /* Weiße Schrift */
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;           /* Entfernt Unterstrich bei Links */
+    padding: 12px 24px;              /* Innenabstand macht den Knopf groß */
+    border: none;
+    border-radius: 6px;              /* Leicht abgerundete Ecken */
+    cursor: pointer;                 /* Zeiger-Hand beim Drüberfahren */
+    margin: 10px 5px 10px 0;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+/* Effekt beim Drüberfahren mit der Maus */
+button:hover, .btn:hover {
+    background-color: #b91c1c;       /* Etwas dunkleres Rot */
+}
+
+/* Effekt beim Klicken */
+button:active, .btn:active {
+    transform: scale(0.97);          /* Knopf drückt sich leicht ein */
+}
+/* Hintergrund Abdunklung */
+.np-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Das Notepad-Fenster */
+.np-fenster {
+    background-color: #ffffff;
+    border: 1px solid #888888;
+    width: 450px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Titelleiste oben */
+.np-titel {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.np-x {
+    padding: 2px 8px;
+    cursor: pointer;
+    color: #333;
+}
+
+.np-x:hover {
+    background-color: #e81123;
+    color: #ffffff;
+}
+
+/* Menüzeile (Datei, Bearbeiten...) */
+.np-menue {
+    background-color: #f9f9f9;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    color: #333333;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    gap: 14px;
+}
+
+/* Weißes Textfeld mit Schreibmaschinen-Schrift */
+.np-blatt {
+    padding: 15px;
+    height: 180px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.2rem;
+    color: #000000;
+    text-align: left;
+}
+
+/* Blinkender Text-Cursor */
+.np-cursor {
+    animation: blinken 0.8s infinite;
+}
+
+@keyframes blinken {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+/* Vollbild Windows-Bluescreen */
+.bsod {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0078d7; /* Original Windows-Bluescreen-Blau */
+    color: #ffffff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    z-index: 9999;               /* Überdeckt wirklich alles */
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.bsod-inhalt {
+    max-width: 750px;
+    text-align: left;
+}
+
+.bsod-smiley {
+    font-size: 7rem;
+    line-height: 1;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.bsod-haupttext {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.bsod-prozent {
+    font-size: 1.4rem;
+    margin-bottom: 35px;
+}
+
+.bsod-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.bsod-details p {
+    margin: 4px 0;
+    font-size: 0.9rem;
+}
+
+/* Simulierter QR-Code */
+.bsod-qr {
+    background-color: #ffffff;
+    color: #0078d7;
+    font-family: monospace;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 10px;
+    font-weight: bold;
+    min-width: 75px;
+    text-align: center;
+}
+
+.bsod-hinweis {
+    margin-top: 15px !important;
+    opacity: 0.7;
+    font-style: italic;
+}
